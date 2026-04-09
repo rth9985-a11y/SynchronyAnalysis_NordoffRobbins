@@ -1,0 +1,23 @@
+---
+title: "parquet2csv"
+author: "Anna Palumbo"
+date: "2026-03-03"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+```{r load data}
+library(arrow)
+
+
+df <- read_parquet("/Users/reesehsu/Documents/NordoffRobbins/RF001/2026_01_10/RF001_therapist_R_01-10_time_20-01-31_c831_W004_25Hz.parquet")
+
+plot(df$magnitude, type="l")
+
+write.csv(df, "/Users/reesehsu/Documents/NordoffRobbins/CSV/2026_01_10/therapist_R_25Hz.csv")
+
+```
+
